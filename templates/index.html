@@ -3,6 +3,69 @@
 {% block title %}Todo – Backlog{% endblock %}
 
 {% block content %}
-<h1>Todo – Backlog</h1>
-<p>Flask-appen är igång 🎉</p>
+<div id="app">
+    <h1>Todo</h1>
+
+    <form method="post" action="{{ url_for('add_todo') }}">
+        <input type="text"
+               name="title"
+               placeholder="Ny todo..."
+               required
+               v-model.trim="newTitle">
+        <button type="submit" :disabled="newTitle.length === 0">
+            Lägg till
+        </button>
+    </form>
+
+    {% if todos %}
+    <ul>
+        {% for todo in todos %}
+            <li>
+                <form method="post"
+                      action="{{ url_for('toggle_todo', todo_id=todo[0]) }}"
+                      style="display:inline;">
+                    <button type="submit">
+                        {% if todo[2] %}
+                            Ej klar
+                        {% else %}
+                            Klar
+                        {% endif %}
+                    </button>
+                </form>
+
+                {% if todo[2] %}
+                    <s>{{ todo[1] }}</s>
+                {% else %}
+                    {{ todo[1] }}
+                {% endif %}
+
+                <form method="post"
+                      action="{{ url_for('delete_todo', todo_id=todo[0]) }}"
+                      style="display:inline;">
+                    <button type="submit">Ta bort</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>Inga todos ännu.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const { createApp } = Vue;
+
+createApp({
+  data() {
+    return {
+      newTitle: ""
+    };
+  },
+  compilerOptions: {
+    delimiters: ["[[", "]]"]
+  }
+}).mount("#app");
+</script>
 {% endblock %}

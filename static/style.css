@@ -11,3 +11,16 @@ main {
     margin: auto;
     border-radius: 6px;
 }
+
+.done {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+button {
+    margin-right: 0.4rem;
+}
