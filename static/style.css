@@ -1,0 +1,13 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f6f6f6;
+    padding: 2rem;
+}
+
+main {
+    background: white;
+    padding: 2rem;
+    max-width: 600px;
+    margin: auto;
+    border-radius: 6px;
+}
